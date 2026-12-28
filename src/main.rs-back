@@ -1,0 +1,36 @@
+mod whois;
+
+use axum::{extract::Query, response::Html, routing::get, Json, Router};
+use serde::Deserialize;
+use std::net::SocketAddr;
+
+#[derive(Deserialize)]
+struct WhoisParams {
+    domain: String,
+}
+
+#[tokio::main]
+async fn main() {
+    let app = Router::new()
+        .route("/", get(index_handler))
+        .route("/api/whois", get(whois_handler))
+        .route("/api/tlds", get(tlds_handler));
+
+    let addr = SocketAddr::from(([127, 0, 0, 1], 3002));
+    println!("Rust WHOIS Checker berjalan di http://{}", addr);
+
+    let listener = tokio::net::TcpListener::bind(addr).await.unwrap();
+    axum::serve(listener, app).await.unwrap();
+}
+
+async fn index_handler() -> Html<&'static str> {
+    Html(include_str!("../static/index.html"))
+}
+
+async fn whois_handler(Query(params): Query<WhoisParams>) -> Json<whois::WhoisResult> {
+    Json(whois::lookup_whois(&params.domain).await)
+}
+
+async fn tlds_handler() -> Json<Vec<&'static str>> {
+    Json(whois::SUPPORTED_TLDS.to_vec())
+}
