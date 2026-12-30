@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ubarampe — All-in-One Network &amp; SSL Diagnostics</title>
+  <title>Ubarampe — All-in-One Network, SSL &amp; File Suite</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -15,7 +15,7 @@
 </head>
 <body class="min-h-screen flex flex-col md:flex-row">
 
-  <!-- SIDEBAR NAVIGATION (Hanya 3 Menu Utama) -->
+  <!-- SIDEBAR NAVIGATION -->
   <aside class="w-full md:w-64 bg-zinc-950 border-b md:border-b-0 md:border-r border-zinc-800 p-5 flex flex-col justify-between shrink-0">
     <div>
       <div class="flex items-center gap-3 mb-8 px-1">
@@ -33,7 +33,7 @@
         </div>
         <div>
           <div class="font-bold text-white tracking-tight leading-none">Ubarampe</div>
-          <div class="text-[11px] text-zinc-500 mt-1">All-in-One Network &amp; SSL Diagnostics</div>
+          <div class="text-[11px] text-zinc-500 mt-1">All-in-One Utility Suite</div>
         </div>
       </div>
 
@@ -42,24 +42,29 @@
         <button onclick="switchCategory('domain')" id="catbtn-domain"
           class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 transition">
           <span class="flex items-center gap-3"><span>🌐</span><span>Domain Tools</span></span>
-          <span class="text-[10px] font-mono bg-emerald-500/20 px-1.5 py-0.5 rounded">4</span>
+          <span class="text-[10px] font-mono bg-emerald-500/20 px-1.5 py-0.5 rounded">5</span>
         </button>
         <button onclick="switchCategory('network')" id="catbtn-network"
           class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100 border border-transparent transition">
           <span class="flex items-center gap-3"><span>🛰️</span><span>Network Tools</span></span>
-          <span class="text-[10px] font-mono bg-zinc-800 px-1.5 py-0.5 rounded">4</span>
+          <span class="text-[10px] font-mono bg-zinc-800 px-1.5 py-0.5 rounded">5</span>
         </button>
         <button onclick="switchCategory('ssl')" id="catbtn-ssl"
           class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100 border border-transparent transition">
           <span class="flex items-center gap-3"><span>🔒</span><span>SSL Tools</span></span>
           <span class="text-[10px] font-mono bg-zinc-800 px-1.5 py-0.5 rounded">7</span>
         </button>
+        <button onclick="switchCategory('files')" id="catbtn-files"
+          class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100 border border-transparent transition">
+          <span class="flex items-center gap-3"><span>📁</span><span>File &amp; Image</span></span>
+          <span class="text-[10px] font-mono bg-zinc-800 px-1.5 py-0.5 rounded">2</span>
+        </button>
       </nav>
     </div>
 
     <div class="hidden md:block pt-6 border-t border-zinc-800/80 text-[11px] text-zinc-500">
       Powered by <span class="text-zinc-300 font-medium">Rust + Axum</span><br/>
-      Present <span class="font-mono text-emerald-400"> by Arizali</span>
+      Port <span class="font-mono text-emerald-400">3002</span>
     </div>
   </aside>
 
@@ -76,17 +81,16 @@
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> WHOIS &amp; DNS Toolkit
             </span>
             <h1 class="text-2xl md:text-3xl font-bold text-white tracking-tight">Domain Tools</h1>
-            <p class="text-sm text-zinc-400 mt-1 max-w-xl">Cek data WHOIS satuan maupun massal, pantau propagasi DNS &amp; sisa TTL, serta jalankan DIG Console.</p>
+            <p class="text-sm text-zinc-400 mt-1 max-w-xl">Cek data WHOIS satuan maupun massal, pantau propagasi DNS &amp; sisa TTL, jalankan DIG Console, dan lihat riwayat Passive DNS.</p>
           </div>
           <div class="hidden sm:flex items-center gap-2 text-xs font-mono text-zinc-400 bg-zinc-950/60 border border-zinc-800 rounded-2xl px-4 py-3">
             <span class="text-emerald-400 text-lg">🌐</span>
-            <div><div class="text-zinc-200 font-semibold">4 Tools Ready</div><div class="text-[11px] text-zinc-500">150+ TLD &amp; IANA</div></div>
+            <div><div class="text-zinc-200 font-semibold">5 Tools Ready</div><div class="text-[11px] text-zinc-500">150+ TLD &amp; IANA</div></div>
           </div>
         </div>
       </div>
 
-      <!-- Card Selector -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5">
         <button onclick="switchSub('domain','global')" id="subbtn-domain-global" class="text-left p-3.5 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 transition">
           <div class="text-lg mb-1">🌐</div><div class="text-xs font-bold text-white">Propagasi &amp; TTL</div><div class="text-[11px] text-zinc-400 mt-0.5">Cek DNS global &amp; peta</div>
         </button>
@@ -99,9 +103,11 @@
         <button onclick="switchSub('domain','dig')" id="subbtn-domain-dig" class="text-left p-3.5 rounded-2xl border border-zinc-800 bg-zinc-900/70 hover:border-zinc-700 transition">
           <div class="text-lg mb-1">🖥️</div><div class="text-xs font-bold text-zinc-200">DIG Console</div><div class="text-[11px] text-zinc-500 mt-0.5">Kueri record DNS</div>
         </button>
+        <button onclick="switchSub('domain','history')" id="subbtn-domain-history" class="text-left p-3.5 rounded-2xl border border-zinc-800 bg-zinc-900/70 hover:border-zinc-700 transition">
+          <div class="text-lg mb-1">🕰️</div><div class="text-xs font-bold text-zinc-200">DNS History</div><div class="text-[11px] text-zinc-500 mt-0.5">Riwayat IP &amp; Passive DNS</div>
+        </button>
       </div>
 
-      <!-- SUB: PROPAGASI & TTL -->
       <div id="subpanel-domain-global" class="space-y-5">
         <form id="globalForm" class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 space-y-3">
           <div class="flex flex-col sm:flex-row gap-2.5">
@@ -135,7 +141,6 @@
         </div>
       </div>
 
-      <!-- SUB: BULK FILTER & WHOIS -->
       <div id="subpanel-domain-filter" class="hidden space-y-4">
         <form id="filterForm" class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 space-y-4">
           <textarea id="bulkDomains" rows="6" placeholder="google.com&#10;cloudkilat.id&#10;infinyscloud.com" required class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 font-mono text-sm focus:outline-none focus:border-emerald-500"></textarea>
@@ -153,7 +158,6 @@
         <div id="filterResult" class="hidden bg-zinc-900 border border-zinc-800 rounded-2xl p-4 overflow-x-auto"></div>
       </div>
 
-      <!-- SUB: FULL WHOIS -->
       <div id="subpanel-domain-whois" class="hidden space-y-4">
         <form id="whoisForm" class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 flex flex-col sm:flex-row gap-2.5">
           <input type="text" id="nameInput" placeholder="contoh: google atau cloudkilat.co.id" required class="flex-1 px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm focus:outline-none focus:border-emerald-500" />
@@ -164,7 +168,6 @@
         <div id="whoisResult" class="hidden space-y-4"></div>
       </div>
 
-      <!-- SUB: DIG CONSOLE -->
       <div id="subpanel-domain-dig" class="hidden space-y-4">
         <form id="digForm" class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 flex flex-col sm:flex-row gap-2.5">
           <input type="text" id="digDomain" placeholder="contoh: cloudkilat.com" required class="flex-1 px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm focus:outline-none focus:border-emerald-500" />
@@ -179,6 +182,15 @@
         <div id="digLoading" class="hidden text-zinc-400 text-sm animate-pulse">Menjalankan kueri DNS...</div>
         <div id="digResult" class="hidden bg-zinc-900 border border-zinc-800 rounded-2xl p-5 space-y-3"></div>
       </div>
+
+      <div id="subpanel-domain-history" class="hidden space-y-4">
+        <form id="dnsHistoryForm" class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 flex flex-col sm:flex-row gap-2.5">
+          <input type="text" id="historyDomain" placeholder="contoh: cloudkilat.com" required class="flex-1 px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm focus:outline-none focus:border-emerald-500" />
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-sm transition">Cek Riwayat DNS</button>
+        </form>
+        <div id="historyLoading" class="hidden text-zinc-400 text-sm animate-pulse">Mengambil data Passive DNS dari AlienVault OTX...</div>
+        <div id="historyResult" class="hidden bg-zinc-900 border border-zinc-800 rounded-2xl p-5 overflow-x-auto"></div>
+      </div>
     </section>
 
     <!-- ==================== KATEGORI 2: NETWORK TOOLS ==================== -->
@@ -191,17 +203,16 @@
               <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> Diagnostics &amp; Security
             </span>
             <h1 class="text-2xl md:text-3xl font-bold text-white tracking-tight">Network Tools</h1>
-            <p class="text-sm text-zinc-400 mt-1 max-w-xl">Uji konektivitas global dengan Ping/MTR, periksa reputasi IP pada 28 DNSBL, pindai port Nmap, dan buat password kuat.</p>
+            <p class="text-sm text-zinc-400 mt-1 max-w-xl">Uji konektivitas global dengan Ping/MTR, periksa reputasi IP pada 28 DNSBL, pindai port Nmap, buat password kuat, dan cek IP publik.</p>
           </div>
           <div class="hidden sm:flex items-center gap-2 text-xs font-mono text-zinc-400 bg-zinc-950/60 border border-zinc-800 rounded-2xl px-4 py-3">
             <span class="text-cyan-400 text-lg">🛰️</span>
-            <div><div class="text-zinc-200 font-semibold">4 Tools Ready</div><div class="text-[11px] text-zinc-500">Ping, MTR, DNSBL, Nmap</div></div>
+            <div><div class="text-zinc-200 font-semibold">5 Tools Ready</div><div class="text-[11px] text-zinc-500">Ping, MTR, DNSBL, Nmap, IP</div></div>
           </div>
         </div>
       </div>
 
-      <!-- Card Selector -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5">
         <button onclick="switchSub('network','mtr')" id="subbtn-network-mtr" class="text-left p-3.5 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 transition">
           <div class="text-lg mb-1">🛰️</div><div class="text-xs font-bold text-white">Ping &amp; MTR</div><div class="text-[11px] text-zinc-400 mt-0.5">Ping global &amp; MTR hop</div>
         </button>
@@ -214,9 +225,11 @@
         <button onclick="switchSub('network','passgen')" id="subbtn-network-passgen" class="text-left p-3.5 rounded-2xl border border-zinc-800 bg-zinc-900/70 hover:border-zinc-700 transition">
           <div class="text-lg mb-1">🔑</div><div class="text-xs font-bold text-zinc-200">Password Generator</div><div class="text-[11px] text-zinc-500 mt-0.5">Acak, kuat &amp; aman</div>
         </button>
+        <button onclick="switchSub('network','myip')" id="subbtn-network-myip" class="text-left p-3.5 rounded-2xl border border-zinc-800 bg-zinc-900/70 hover:border-zinc-700 transition">
+          <div class="text-lg mb-1">📍</div><div class="text-xs font-bold text-zinc-200">What Is My IP</div><div class="text-[11px] text-zinc-500 mt-0.5">Cek IP publik &amp; ISP</div>
+        </button>
       </div>
 
-      <!-- SUB: PING & MTR -->
       <div id="subpanel-network-mtr" class="space-y-4">
         <form id="pingForm" class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 flex flex-col sm:flex-row gap-2.5">
           <input type="text" id="pingTarget" placeholder="IP/domain tambahan opsional (contoh: 103.41.207.23)" class="flex-1 px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm font-mono focus:outline-none focus:border-emerald-500" />
@@ -234,7 +247,6 @@
         </div>
       </div>
 
-      <!-- SUB: BLACKLIST -->
       <div id="subpanel-network-blacklist" class="hidden space-y-4">
         <form id="blForm" class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 flex flex-col sm:flex-row gap-2.5">
           <input type="text" id="blTarget" placeholder="IP atau domain (contoh: 103.41.207.19)" required class="flex-1 px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm font-mono focus:outline-none focus:border-emerald-500" />
@@ -244,7 +256,6 @@
         <div id="blResult" class="hidden bg-zinc-900 border border-zinc-800 rounded-2xl p-5 space-y-3"></div>
       </div>
 
-      <!-- SUB: NMAP -->
       <div id="subpanel-network-nmap" class="hidden space-y-4">
         <form id="nmapForm" class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 space-y-3">
           <div class="flex flex-col sm:flex-row gap-2.5">
@@ -260,7 +271,6 @@
         <div id="nmapResult" class="hidden bg-zinc-900 border border-zinc-800 rounded-2xl p-5 space-y-3"></div>
       </div>
 
-      <!-- SUB: PASSWORD GENERATOR -->
       <div id="subpanel-network-passgen" class="hidden">
         <div class="max-w-xl mx-auto bg-zinc-900 border border-zinc-800 rounded-3xl p-6 md:p-8 space-y-6 shadow-xl">
           <div class="flex items-center justify-between gap-3 rounded-2xl border-2 border-emerald-500/70 bg-zinc-950 px-5 py-4">
@@ -285,13 +295,27 @@
           </div>
         </div>
       </div>
+
+      <!-- SUB: WHAT IS MY IP -->
+      <div id="subpanel-network-myip" class="hidden">
+        <div class="max-w-2xl mx-auto bg-zinc-900 border border-zinc-800 rounded-3xl p-6 md:p-8 space-y-6 shadow-xl">
+          <div class="text-center space-y-2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Alamat IP Publik Anda</div>
+            <div id="myIpVal" class="font-mono text-3xl md:text-4xl font-bold text-white tracking-tight select-all">Memuat...</div>
+            <div class="flex justify-center gap-2 pt-2">
+              <button type="button" onclick="copyMyIp(this)" class="px-5 py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs transition">Copy IP</button>
+              <button type="button" onclick="loadMyIp()" class="px-5 py-2 rounded-full border border-zinc-700 hover:border-zinc-500 text-zinc-200 font-semibold text-xs transition">Refresh</button>
+            </div>
+          </div>
+          <div id="myIpDetails" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm pt-4 border-t border-zinc-800"></div>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== KATEGORI 3: SSL TOOLS ==================== -->
     <section id="cat-ssl" class="hidden space-y-6">
       <div class="relative overflow-hidden rounded-3xl border border-emerald-500/20 bg-gradient-to-br from-emerald-950/60 via-zinc-900 to-cyan-950/50 p-6 md:p-7">
         <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-emerald-500/10 blur-3xl"></div>
-        <div class="absolute -left-10 -bottom-10 w-40 h-40 rounded-full bg-cyan-500/10 blur-3xl"></div>
         <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 mb-2">
@@ -307,7 +331,6 @@
         </div>
       </div>
 
-      <!-- Card Selector -->
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
         <button onclick="switchSub('ssl','checker')" id="subbtn-ssl-checker" class="text-left p-3.5 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 transition"><div class="text-lg mb-1">🛡️</div><div class="text-xs font-bold text-white">SSL Checker</div><div class="text-[11px] text-zinc-400 mt-0.5">Cek sertifikat domain live</div></button>
         <button onclick="switchSub('ssl','csr')" id="subbtn-ssl-csr" class="text-left p-3.5 rounded-2xl border border-zinc-800 bg-zinc-900/70 hover:border-zinc-700 transition"><div class="text-lg mb-1">📄</div><div class="text-xs font-bold text-zinc-200">CSR Decoder</div><div class="text-[11px] text-zinc-500 mt-0.5">Baca isi teks CSR PEM</div></button>
@@ -400,13 +423,134 @@
       </div>
     </section>
 
+    <!-- ==================== KATEGORI 4: FILE & IMAGE TOOLS ==================== -->
+    <section id="cat-files" class="hidden space-y-6">
+      <div class="relative overflow-hidden rounded-3xl border border-sky-500/20 bg-gradient-to-br from-sky-950/60 via-zinc-900 to-indigo-950/50 p-6 md:p-7">
+        <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-sky-500/10 blur-3xl"></div>
+        <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-400 border border-sky-500/30 mb-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span> Document &amp; Media Converter
+            </span>
+            <h1 class="text-2xl md:text-3xl font-bold text-white tracking-tight">File &amp; Image Tools</h1>
+            <p class="text-sm text-zinc-400 mt-1 max-w-xl">Konversi dokumen PDF ke Word (.docx) serta ubah format, ukuran, dan watermark banyak gambar sekaligus (JPG, PNG, WebP).</p>
+          </div>
+          <div class="hidden sm:flex items-center gap-2 text-xs font-mono text-zinc-400 bg-zinc-950/60 border border-zinc-800 rounded-2xl px-4 py-3">
+            <span class="text-sky-400 text-lg">📁</span>
+            <div><div class="text-zinc-200 font-semibold">2 Tools Ready</div><div class="text-[11px] text-zinc-500">PDF→DOCX &amp; Batch IMG</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card Selector -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button onclick="switchSub('files','pdf2word')" id="subbtn-files-pdf2word" class="text-left p-4 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 transition">
+          <div class="text-lg mb-1">📝</div>
+          <div class="text-xs font-bold text-white">PDF to Word (.docx)</div>
+          <div class="text-[11px] text-zinc-400 mt-0.5">Ubah file PDF menjadi dokumen Word yang bisa diedit</div>
+        </button>
+        <button onclick="switchSub('files','imgconv')" id="subbtn-files-imgconv" class="text-left p-4 rounded-2xl border border-zinc-800 bg-zinc-900/70 hover:border-zinc-700 transition">
+          <div class="text-lg mb-1">🖼️</div>
+          <div class="text-xs font-bold text-zinc-200">Image Converter, Resize &amp; Watermark</div>
+          <div class="text-[11px] text-zinc-500 mt-0.5">Ubah ke JPG / PNG / WebP, resize ukuran &amp; teks watermark</div>
+        </button>
+      </div>
+
+      <!-- SUB 1: PDF TO WORD -->
+      <div id="subpanel-files-pdf2word" class="space-y-5">
+        <form id="pdf2wordForm" class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 space-y-4">
+          <label class="flex flex-col items-center justify-center w-full h-44 rounded-2xl border-2 border-dashed border-zinc-700 hover:border-sky-500 bg-zinc-950/70 cursor-pointer transition p-4 text-center">
+            <span class="text-3xl mb-2">📄</span>
+            <span class="text-sm font-semibold text-white">Pilih file PDF untuk diubah ke Word (.docx)</span>
+            <span id="pdfFileName" class="text-xs text-zinc-500 mt-1">Maksimal ukuran file 50 MB</span>
+            <input type="file" id="pdfInput" accept=".pdf,application/pdf" required class="hidden"
+              onchange="document.getElementById('pdfFileName').textContent = this.files[0] ? this.files[0].name : 'Maksimal ukuran file 50 MB'" />
+          </label>
+          <div class="flex justify-center">
+            <button type="submit" class="px-8 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-zinc-950 font-bold text-sm transition shadow-lg shadow-sky-500/20">
+              Convert PDF to Word
+            </button>
+          </div>
+        </form>
+        <div id="pdfLoading" class="hidden text-center text-zinc-400 text-sm animate-pulse">Mengonversi PDF ke dokumen Word (.docx)...</div>
+        <div id="pdfResult" class="hidden bg-zinc-900 border border-zinc-800 rounded-3xl p-8 text-center space-y-5"></div>
+      </div>
+
+      <!-- SUB 2: IMAGE CONVERTER, RESIZE & WATERMARK -->
+      <div id="subpanel-files-imgconv" class="hidden space-y-5">
+        <form id="imgConvForm" class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 space-y-5">
+          <label class="flex flex-col items-center justify-center w-full h-44 rounded-2xl border-2 border-dashed border-zinc-700 hover:border-sky-500 bg-zinc-950/70 cursor-pointer transition p-4 text-center">
+            <span class="text-3xl mb-2">🖼️</span>
+            <span class="text-sm font-semibold text-white">Pilih satu atau banyak gambar sekaligus</span>
+            <span id="imgFilesLabel" class="text-xs text-zinc-500 mt-1">Mendukung JPG, PNG, WebP, GIF, BMP</span>
+            <input type="file" id="imgInput" accept="image/*" multiple required class="hidden"
+              onchange="document.getElementById('imgFilesLabel').textContent = this.files.length ? `${this.files.length} gambar dipilih` : 'Mendukung JPG, PNG, WebP, GIF, BMP'" />
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-sm">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Format Output</label>
+              <select id="imgTargetFmt" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800">
+                <option value="jpg">JPG (.jpg)</option>
+                <option value="png">PNG (.png)</option>
+                <option value="webp">WebP (.webp)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Resize Lebar (px, Opsional)</label>
+              <input type="number" id="imgWidth" min="16" max="8000" placeholder="Asli (contoh: 1280)"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Resize Tinggi (px, Opsional)</label>
+              <input type="number" id="imgHeight" min="16" max="8000" placeholder="Otomatis proporsional"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 font-mono" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-sm pt-2 border-t border-zinc-800">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Teks Watermark (Opsional)</label>
+              <input type="text" id="imgWmText" placeholder="contoh: © Ubarampe"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Posisi Watermark</label>
+              <select id="imgWmPos" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800">
+                <option value="bottom-right">Pojok Kanan Bawah</option>
+                <option value="bottom-left">Pojok Kiri Bawah</option>
+                <option value="center">Tengah Gambar</option>
+                <option value="top-right">Pojok Kanan Atas</option>
+                <option value="top-left">Pojok Kiri Atas</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Transparansi (<span id="imgWmOpVal">70</span>%)</label>
+              <input type="range" id="imgWmOpacity" min="15" max="100" value="70"
+                oninput="document.getElementById('imgWmOpVal').textContent = this.value"
+                class="w-full mt-2 accent-sky-500 cursor-pointer" />
+            </div>
+          </div>
+
+          <div class="flex justify-center">
+            <button type="submit" class="px-8 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-zinc-950 font-bold text-sm transition shadow-lg shadow-sky-500/20">
+              Convert &amp; Process IMAGES
+            </button>
+          </div>
+        </form>
+        <div id="imgLoading" class="hidden text-center text-zinc-400 text-sm animate-pulse">Memproses gambar...</div>
+        <div id="imgResult" class="hidden bg-zinc-900 border border-zinc-800 rounded-3xl p-8 text-center space-y-5"></div>
+      </div>
+    </section>
+
   </main>
 
   <script>
     const subMap = {
-      domain: ['global', 'filter', 'whois', 'dig'],
-      network: ['mtr', 'blacklist', 'nmap', 'passgen'],
-      ssl: ['checker', 'csr', 'cert', 'matchcsr', 'matchkey', 'gen', 'conv']
+      domain: ['global', 'filter', 'whois', 'dig', 'history'],
+      network: ['mtr', 'blacklist', 'nmap', 'passgen', 'myip'],
+      ssl: ['checker', 'csr', 'cert', 'matchcsr', 'matchkey', 'gen', 'conv'],
+      files: ['pdf2word', 'imgconv']
     };
 
     let mapInstance = null, mapMarkers = [];
@@ -418,7 +562,7 @@
     initMap();
 
     function switchCategory(cat) {
-      ['domain', 'network', 'ssl'].forEach(c => {
+      ['domain', 'network', 'ssl', 'files'].forEach(c => {
         document.getElementById(`cat-${c}`).classList.toggle('hidden', c !== cat);
         const btn = document.getElementById(`catbtn-${c}`);
         if (c === cat) {
@@ -438,6 +582,7 @@
           : 'text-left p-3.5 rounded-2xl border border-zinc-800 bg-zinc-900/70 hover:border-zinc-700 transition';
       });
       if (cat === 'domain' && sub === 'global') initMap();
+      if (cat === 'network' && sub === 'myip') loadMyIp();
     }
 
     function fallbackCopy(text, btn, doneText) {
@@ -451,9 +596,7 @@
       ta.setSelectionRange(0, text.length);
       try {
         document.execCommand('copy');
-        const old = btn.textContent;
-        btn.textContent = doneText;
-        setTimeout(() => btn.textContent = old, 1500);
+        const old = btn.textContent; btn.textContent = doneText; setTimeout(() => btn.textContent = old, 1500);
       } catch (err) {
         alert('Gagal menyalin otomatis. Silakan blok teks lalu tekan Ctrl+C.');
       }
@@ -463,16 +606,8 @@
     function copyText(elId, btn) {
       const txt = document.getElementById(elId).value;
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(txt)
-          .then(() => {
-            const old = btn.textContent;
-            btn.textContent = 'Tersalin!';
-            setTimeout(() => btn.textContent = old, 1500);
-          })
-          .catch(() => fallbackCopy(txt, btn, 'Tersalin!'));
-      } else {
-        fallbackCopy(txt, btn, 'Tersalin!');
-      }
+        navigator.clipboard.writeText(txt).then(() => { const old = btn.textContent; btn.textContent = 'Tersalin!'; setTimeout(() => btn.textContent = old, 1500); }).catch(() => fallbackCopy(txt, btn, 'Tersalin!'));
+      } else { fallbackCopy(txt, btn, 'Tersalin!'); }
     }
 
     const chkAll = document.getElementById('chkAll');
@@ -566,6 +701,48 @@
       resDiv.innerHTML = data.error ? `<div class="text-rose-400 text-sm">${data.error}</div>` : `<div class="flex justify-between border-b border-zinc-800 pb-2 text-sm"><span class="font-bold text-white">${data.domain} <span class="text-cyan-400">(${data.record_type})</span></span><span class="text-xs font-mono text-zinc-400">Resolver: ${data.resolver}</span></div><pre class="bg-zinc-950 p-4 rounded-xl text-xs font-mono text-zinc-200 overflow-x-auto">${data.output}</pre>`;
     });
 
+    // Domain 5: DNS History (AlienVault OTX Passive DNS)
+    document.getElementById('dnsHistoryForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const domain = document.getElementById('historyDomain').value.trim();
+      const loading = document.getElementById('historyLoading');
+      const resDiv = document.getElementById('historyResult');
+      loading.classList.remove('hidden');
+      resDiv.classList.add('hidden');
+
+      const res = await fetch(`/api/dns-history?domain=${encodeURIComponent(domain)}`);
+      const d = await res.json();
+      loading.classList.add('hidden');
+      resDiv.classList.remove('hidden');
+
+      if (!d.ok || d.error) {
+        resDiv.innerHTML = `<div class="text-rose-400 text-sm">${d.error || 'Gagal mengambil riwayat DNS.'}</div>`;
+        return;
+      }
+      if (!d.items.length) {
+        resDiv.innerHTML = `<div class="text-zinc-400 text-sm">Tidak ada riwayat Passive DNS ditemukan untuk <b class="text-white">${d.domain}</b>.</div>`;
+        return;
+      }
+      resDiv.innerHTML = `
+        <div class="text-xs text-zinc-400 mb-3">Ditemukan <b class="text-emerald-400">${d.total}</b> riwayat DNS untuk <b class="text-white">${d.domain}</b></div>
+        <table class="w-full text-left text-xs font-mono">
+          <thead class="text-zinc-500 uppercase text-[11px] border-b border-zinc-800">
+            <tr><th class="px-3 py-2">Type</th><th class="px-3 py-2">Hostname</th><th class="px-3 py-2">Address / Value</th><th class="px-3 py-2">ASN</th><th class="px-3 py-2">First Seen</th><th class="px-3 py-2">Last Seen</th></tr>
+          </thead>
+          <tbody>
+            ${d.items.map(i => `
+              <tr class="border-t border-zinc-800/80">
+                <td class="px-3 py-2 text-cyan-400 font-bold">${i.record_type}</td>
+                <td class="px-3 py-2 text-zinc-200">${i.hostname}</td>
+                <td class="px-3 py-2 text-emerald-300">${i.address}</td>
+                <td class="px-3 py-2 text-zinc-400">${i.asn}</td>
+                <td class="px-3 py-2 text-zinc-400 whitespace-nowrap">${i.first_seen.slice(0, 10)}</td>
+                <td class="px-3 py-2 text-zinc-400 whitespace-nowrap">${i.last_seen.slice(0, 10)}</td>
+              </tr>`).join('')}
+          </tbody>
+        </table>`;
+    });
+
     // Network 1: Ping & MTR
     document.getElementById('pingForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -648,18 +825,43 @@
     function copyGeneratedPassword(btn) {
       if (!currentRawPassword) return;
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(currentRawPassword)
-          .then(() => {
-            const old = btn.textContent;
-            btn.textContent = 'Copied!';
-            setTimeout(() => btn.textContent = old, 1500);
-          })
-          .catch(() => fallbackCopy(currentRawPassword, btn, 'Copied!'));
-      } else {
-        fallbackCopy(currentRawPassword, btn, 'Copied!');
-      }
+        navigator.clipboard.writeText(currentRawPassword).then(() => { const old = btn.textContent; btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = old, 1500); }).catch(() => fallbackCopy(currentRawPassword, btn, 'Copied!'));
+      } else { fallbackCopy(currentRawPassword, btn, 'Copied!'); }
     }
     generatePassword();
+
+    // Network 5: What Is My IP
+    let currentMyIp = '';
+    async function loadMyIp() {
+      const ipEl = document.getElementById('myIpVal');
+      const detEl = document.getElementById('myIpDetails');
+      ipEl.textContent = 'Memuat...';
+      detEl.innerHTML = '';
+      try {
+        const res = await fetch('/api/myip');
+        const d = await res.json();
+        currentMyIp = d.ip;
+        ipEl.textContent = d.ip;
+        detEl.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800"><span class="text-zinc-500 text-[11px] uppercase block">Lokasi</span><span class="text-zinc-200 font-medium">${d.city}, ${d.country}</span></div>
+          <div class="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800"><span class="text-zinc-500 text-[11px] uppercase block">ISP</span><span class="text-emerald-300 font-medium">${d.isp}</span></div>
+          <div class="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800"><span class="text-zinc-500 text-[11px] uppercase block">ASN</span><span class="font-mono text-xs text-cyan-300">${d.asn}</span></div>
+          <div class="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800"><span class="text-zinc-500 text-[11px] uppercase block">Timezone</span><span class="text-zinc-200 font-medium">${d.timezone}</span></div>
+          <div class="sm:col-span-2 p-3.5 rounded-xl bg-zinc-950 border border-zinc-800"><span class="text-zinc-500 text-[11px] uppercase block">User-Agent</span><span class="font-mono text-xs text-zinc-400 break-all">${d.user_agent}</span></div>`;
+      } catch (err) {
+        ipEl.textContent = 'Gagal memuat';
+      }
+    }
+    function copyMyIp(btn) {
+      if (!currentMyIp) return;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(currentMyIp)
+          .then(() => { const old = btn.textContent; btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = old, 1500); })
+          .catch(() => fallbackCopy(currentMyIp, btn, 'Copied!'));
+      } else {
+        fallbackCopy(currentMyIp, btn, 'Copied!');
+      }
+    }
 
     // SSL Suite Handlers
     document.getElementById('sslCheckForm').addEventListener('submit', async (e) => {
@@ -709,6 +911,123 @@
       const d = await (await fetch('/api/convert', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cert_b64: await readFileB64(cf), from_format: document.getElementById('cvFrom').value, to_format: document.getElementById('cvTo').value, private_key_b64: kf ? await readFileB64(kf) : null, ca_b64: caf ? await readFileB64(caf) : null, password: document.getElementById('cvPass').value }) })).json();
       if (d.error) { r.innerHTML = `<div class="text-rose-400">${d.error}</div>`; return; }
       r.innerHTML = `<div class="flex items-center justify-between p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30"><span class="text-emerald-400 font-semibold">Berhasil: ${d.filename}</span><a href="data:application/octet-stream;base64,${d.content_base64}" download="${d.filename}" class="px-4 py-1.5 rounded-lg bg-emerald-500 text-zinc-950 font-semibold text-xs">Download</a></div>${d.content_pem ? `<textarea readonly rows="6" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 font-mono text-xs">${d.content_pem}</textarea>` : ''}`;
+    });
+
+    // File & Image 1: PDF to Word
+    document.getElementById('pdf2wordForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const file = document.getElementById('pdfInput').files[0];
+      if (!file) return;
+      const loading = document.getElementById('pdfLoading');
+      const resDiv = document.getElementById('pdfResult');
+      loading.classList.remove('hidden');
+      resDiv.classList.add('hidden');
+
+      const fd = new FormData();
+      fd.append('file', file);
+
+      try {
+        const res = await fetch('/api/pdf-to-word', { method: 'POST', body: fd });
+        const text = await res.text();
+        let d;
+        try {
+          d = JSON.parse(text);
+        } catch {
+          loading.classList.add('hidden');
+          resDiv.classList.remove('hidden');
+          resDiv.innerHTML = `<div class="text-rose-400 text-xs font-mono text-left bg-zinc-950 p-4 rounded-xl overflow-x-auto"><b>HTTP ${res.status}</b><br/>${text.slice(0, 300).replace(/</g, '&lt;')}</div>`;
+          return;
+        }
+        loading.classList.add('hidden');
+        resDiv.classList.remove('hidden');
+
+        if (!d.ok || d.error) {
+          resDiv.innerHTML = `<div class="text-rose-400 text-sm font-semibold">${d.error || 'Konversi gagal.'}</div>`;
+          return;
+        }
+        const href = `data:${d.mime_type};base64,${d.content_base64}`;
+        resDiv.innerHTML = `
+          <div class="text-lg font-bold text-white">Your PDF has been converted to Word!</div>
+          <p class="text-xs text-zinc-400">${d.summary}</p>
+          <div class="flex justify-center">
+            <a href="${href}" download="${d.filename}"
+              class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-2xl bg-sky-500 hover:bg-sky-400 text-zinc-950 font-extrabold text-sm shadow-lg shadow-sky-500/25 transition">
+              <span>⬇️</span><span>Download ${d.filename}</span>
+            </a>
+          </div>`;
+      } catch (err) {
+        loading.classList.add('hidden');
+        resDiv.classList.remove('hidden');
+        resDiv.innerHTML = `<div class="text-rose-400 text-sm">Terjadi kesalahan: ${err}</div>`;
+      }
+    });
+
+    // File & Image 2: Image Converter, Resize & Watermark
+    document.getElementById('imgConvForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const files = document.getElementById('imgInput').files;
+      if (!files.length) return;
+      const loading = document.getElementById('imgLoading');
+      const resDiv = document.getElementById('imgResult');
+      loading.classList.remove('hidden');
+      resDiv.classList.add('hidden');
+
+      const fd = new FormData();
+      for (const f of files) fd.append('files', f);
+      fd.append('format', document.getElementById('imgTargetFmt').value);
+      const w = document.getElementById('imgWidth').value.trim();
+      const h = document.getElementById('imgHeight').value.trim();
+      if (w) fd.append('width', w);
+      if (h) fd.append('height', h);
+      const wmText = document.getElementById('imgWmText').value.trim();
+      if (wmText) fd.append('watermark_text', wmText);
+      fd.append('watermark_pos', document.getElementById('imgWmPos').value);
+      fd.append('watermark_opacity', document.getElementById('imgWmOpacity').value);
+
+      try {
+        const res = await fetch('/api/convert-image', { method: 'POST', body: fd });
+        const text = await res.text();
+        let d;
+        try {
+          d = JSON.parse(text);
+        } catch {
+          loading.classList.add('hidden');
+          resDiv.classList.remove('hidden');
+          resDiv.innerHTML = `<div class="text-rose-400 text-xs font-mono text-left bg-zinc-950 p-4 rounded-xl overflow-x-auto"><b>HTTP ${res.status}</b><br/>${text.slice(0, 300).replace(/</g, '&lt;')}</div>`;
+          return;
+        }
+        loading.classList.add('hidden');
+        resDiv.classList.remove('hidden');
+
+        if (!d.ok || d.error) {
+          resDiv.innerHTML = `<div class="text-rose-400 text-sm font-semibold">${d.error || 'Proses gambar gagal.'}</div>`;
+          return;
+        }
+        const href = `data:${d.mime_type};base64,${d.content_base64}`;
+        resDiv.innerHTML = `
+          <div class="text-xl font-bold text-white">Your IMAGES have been processed!</div>
+          <p class="text-xs text-zinc-400">${d.summary}</p>
+          <div class="flex justify-center">
+            <a href="${href}" download="${d.filename}"
+              class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-2xl bg-sky-500 hover:bg-sky-400 text-zinc-950 font-extrabold text-sm shadow-lg shadow-sky-500/25 transition">
+              <span>⬇️</span><span>Download ${d.filename}</span>
+            </a>
+          </div>
+          <div class="pt-4 border-t border-zinc-800/80 flex flex-wrap justify-center gap-2 text-xs">
+            <button type="button" onclick="document.getElementById('imgResult').classList.add('hidden')"
+              class="px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-zinc-700 text-zinc-300">
+              🔄 Proses Gambar Lain
+            </button>
+            <button type="button" onclick="switchSub('files','pdf2word')"
+              class="px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-zinc-700 text-zinc-300">
+              📝 PDF to Word →
+            </button>
+          </div>`;
+      } catch (err) {
+        loading.classList.add('hidden');
+        resDiv.classList.remove('hidden');
+        resDiv.innerHTML = `<div class="text-rose-400 text-sm">Terjadi kesalahan: ${err}</div>`;
+      }
     });
   </script>
 </body>

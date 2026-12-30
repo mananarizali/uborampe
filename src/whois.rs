@@ -165,6 +165,7 @@ pub async fn lookup_whois(raw_input: &str) -> WhoisResult {
 fn clean_domain(input: &str) -> String {
     input
         .trim()
+        .trim_start_matches(['-', '*', '•', ' '])
         .to_lowercase()
         .trim_start_matches("https://")
         .trim_start_matches("http://")
@@ -174,9 +175,14 @@ fn clean_domain(input: &str) -> String {
         .split(':')
         .next()
         .unwrap_or("")
+        .split_whitespace()
+        .next()
+        .unwrap_or("")
         .trim_start_matches("www.")
+        .trim_end_matches('.')
         .to_string()
 }
+
 
 fn get_known_server(tld: &str) -> Option<&'static str> {
     match tld {
